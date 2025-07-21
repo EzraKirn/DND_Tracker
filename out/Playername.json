@@ -1,0 +1,24 @@
+{
+    "Initiative": 0,
+    "name": "Player_name",
+    "props": {
+        "AC": 0,
+        "HP": 0,
+        "SPEED": 0,
+        "THP": 0
+    },
+    "stats": {
+        "SaveChr": false,
+        "SaveCon": false,
+        "SaveDex": false,
+        "SaveInt": false,
+        "SaveStr": false,
+        "SaveWis": false,
+        "StatChr": 0,
+        "StatCon": 0,
+        "StatDex": 0,
+        "StatInt": 0,
+        "StatStr": 0,
+        "StatWis": 0
+    }
+}

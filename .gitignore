@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+bin/
+.cache/
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+CMakeUserPresets.json
+
+# Test outputs
+test/*.out
+test/*.log
+
+# clang setup
+.clang-format
+.clangd
