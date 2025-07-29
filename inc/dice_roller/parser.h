@@ -1,12 +1,12 @@
 #pragma once
 
 #include <algorithm>
+#include <cctype>
 #include <cstddef>
 #include <cstdint>
 #include <format>
-#include <iostream>
 #include <print>
-#include <regex>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -14,11 +14,6 @@
 #include "dice_roller/dice.h"
 
 namespace dice_roller::parser {
-
-#include <cctype>
-#include <cstdint>
-#include <stdexcept>
-#include <string>
 
 enum class TokenType : uint8_t {
   Number,      // XX

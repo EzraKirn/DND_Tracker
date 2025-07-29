@@ -1,29 +1,36 @@
-#include <algorithm>
-#include <iostream>
+#include <print>
+#include <string>
+#include <vector>
 
-#include "creature.h"
+#include "dice_roller/parser.h"
+int main(int argc, char* argv[]) {
+  std::string input_test(argv[1]);
+  std::println("You inputed: {}", input_test);
 
-int main() {
-  Creature player;
+  std::vector<dice_roller::parser::Token> tokens = dice_roller::parser::tokenize(input_test);
 
-  player.ability("STR").set_score(12);
-  player.ability("DEX").set_score(16);
-  player.ability("CON").set_score(16);
-  player.ability("INT").set_score(14);
-  player.ability("WIS").set_score(16);
-  player.ability("CHA").set_score(18);
+  std::println("Printing tokens:");
+  for (const dice_roller::parser::Token& token : tokens) {
+    token.print();
+    // if (token.get_type() == dice_roller::parser::TokenType::Dice) {
+    //   std::println("Rolled {}", dice_roller::parser::eval_dice(token));
+    // }
+  }
 
-  player.ability("DEX").toggle_save();
-  player.ability("INT").toggle_save();
+  std::println("Evaluating");
+  dice_roller::parser::eval_tokens(tokens);
 
-  player.skill("Stealth").toggle_prof();
-  player.skill("Perception").toggle_expr();
-  player.skill("Persuasion").toggle_expr();
-  player.skill("Intimidation").toggle_prof();
+  std::println("Printing tokens:");
+  for (const dice_roller::parser::Token& token : tokens) {
+    token.print();
+  }
 
-  player.list_abilities();
-  std::cout << '\n'
-            << '\n';
-  player.list_skills();
+  std::println("Sympiyfying");
+  dice_roller::parser::symplyfy_tokens(tokens);
+
+  std::println("Printing tokens:");
+  for (const dice_roller::parser::Token& token : tokens) {
+    token.print();
+  }
   return 0;
 }
