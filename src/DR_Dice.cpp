@@ -1,13 +1,13 @@
-#include "dice.h"
+#include "DR_Dice.h"
 
-int dice_roller::roll_d(int sides) {
-  if (sides <= 1) {
+int dice_roller::roll_d(int dice) {
+  if (dice <= 1) {
     throw std::invalid_argument("Number of dice sides cannot be smaller than 2.");
   }
   // Static engine and distribution initialized once
   static std::random_device              random;
   static std::mt19937                    gen(random());
-  static std::uniform_int_distribution<> distrib(1, sides);
+  static std::uniform_int_distribution<> distrib(1, dice);
   return distrib(gen);
 }
 
@@ -18,6 +18,8 @@ int dice_roller::roll_d(int sides) {
   }
   return ret;
 }
+
+[[nodiscard]] std::string dice_roller::Dice::get_string() const { return std::to_string(m_rolls) + "d" + std::to_string(m_dice); };
 
 void dice_roller::Dice::parse_string(const std::string& dice_string) {
   m_rolls = std::stoi(dice_string.substr(0, dice_string.find('d')));

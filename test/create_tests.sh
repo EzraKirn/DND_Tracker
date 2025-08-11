@@ -15,6 +15,6 @@ for file in ${filelist[@]}; do
   filename="$file.test.cpp" 
   touch $filename
   echo "#include \"$file.h\""> $filename
-  echo "#include <gtest>">> $filename
+  echo "#include <gtest/gtest.h>">> $filename
 done
 
